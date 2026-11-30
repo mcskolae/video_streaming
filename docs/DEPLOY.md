@@ -169,3 +169,13 @@ Limites connues :
 - **Utilisateur non root** dans l'image `app`, debug désactivé, cookies de session `Secure`.
 - **Certificat** : obtenu via Let's Encrypt (challenge HTTP), renouvelé toutes les 12 heures si nécessaire par le conteneur `certbot`, et Nginx recharge sa configuration toutes les 6 heures.
 - **À faire en carte Q1** : en-tête `Content-Security-Policy` avec nonce, géré côté Laravel (Livewire injecte du JavaScript en ligne).
+
+## Suivi des erreurs (Sentry)
+
+Les exceptions non gérées sont envoyées à Sentry, avec le SDK `sentry/sentry-laravel`. Sans DSN, le suivi est désactivé.
+
+1. Créer un projet Laravel dans Sentry, et copier son DSN.
+2. Le mettre dans `.env.prod` : `SENTRY_LARAVEL_DSN=…` (`SENTRY_ENVIRONMENT=production` est déjà prévu dans `.env.prod.example`).
+3. Redéployer. Le DSN n'est pas un secret au sens du projet, mais il reste hors du dépôt.
+
+Les données personnelles ne sont pas envoyées (`send_default_pii` à `false`) et les valeurs des requêtes SQL ne sont pas enregistrées (`config/sentry.php`, testé dans `tests/Feature/Observability/ErrorTrackingTest.php`).

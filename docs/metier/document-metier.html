@@ -44,8 +44,8 @@
   <tr><td>Envoi de vidéos</td><td>Envoi d'un fichier volumineux par le navigateur, découpé en morceaux avec reprise en cas de coupure. Le fichier est contrôlé avant d'être accepté.</td></tr>
   <tr><td>Transcodage HLS</td><td>Chaque vidéo est convertie en arrière-plan en plusieurs qualités (720p, puis 1080p si la source le permet). Le propriétaire suit l'avancement et peut relancer un échec.</td></tr>
   <tr><td>Lecture adaptative</td><td>Le lecteur choisit la qualité selon le débit de l'appareil et permet de se déplacer dans la vidéo. Aucun compte n'est nécessaire pour regarder.</td></tr>
-  <tr><td>Espace personnel</td><td>Avec un compte, l'utilisateur garde ses favoris, reprend la lecture là où il s'est arrêté et retrouve ses titres « en cours » (par épisode pour les séries).</td></tr>
-  <tr><td>Recherche</td><td>Recherche par titre, tolérante aux fautes de frappe, et navigation par genre.</td></tr>
+  <tr><td>Espace personnel</td><td>Avec un compte, l'utilisateur retrouve sur l'accueil ses favoris dans la section « Ma liste », reprend la lecture là où il s'est arrêté et retrouve ses titres « en cours » (par épisode pour les séries).</td></tr>
+  <tr><td>Recherche et accueil</td><td>Recherche par titre, tolérante aux fautes de frappe. L'accueil présente les derniers ajouts, puis une rangée par genre : chaque titre n'apparaît que dans la rangée de son genre principal.</td></tr>
 </table>
 <p><strong>Ce que la solution a d'original.</strong> Elle est conçue pour fonctionner sur un petit serveur gratuit : le transcodage est séquentiel et asynchrone, les flux HLS sont servis directement par le serveur web pour décharger l'application, et les métadonnées proviennent d'un service tiers plutôt que d'une saisie manuelle. Sur le plan technique, l'application suit une architecture en couches (conception pilotée par le domaine) qui isole les règles métier du framework, ce qui les rend testables sans base de données.</p>
 <p><strong>Choix assumés.</strong> Sont hors périmètre : notes, playlists, commentaires, sous-titres, plusieurs pistes audio et temps réel. Chaque compte n'a qu'un seul profil. Le site n'héberge pas de contenu protégé par le droit d'auteur.</p>
@@ -54,7 +54,7 @@
 <table>
   <tr><th style="width:20%">Acteur</th><th style="width:20%">Type</th><th>Besoins et actions</th></tr>
   <tr><td>Visiteur</td><td>Principal, sans compte</td><td>Parcourir le catalogue, rechercher, ouvrir une fiche et regarder un titre publié. Peut s'inscrire pour accéder à l'espace personnel.</td></tr>
-  <tr><td>Utilisateur</td><td>Principal, connecté</td><td>Tout ce que fait le visiteur, plus : gérer ses favoris, reprendre une lecture, consulter ses titres en cours.</td></tr>
+  <tr><td>Utilisateur</td><td>Principal, connecté</td><td>Tout ce que fait le visiteur, plus : gérer sa liste de favoris, reprendre une lecture, consulter ses titres en cours.</td></tr>
   <tr><td>Administrateur</td><td>Principal, propriétaire</td><td>Importer les métadonnées, envoyer les vidéos, suivre et relancer les transcodages, publier ou dépublier un titre, gérer les comptes (rôles, suspension).</td></tr>
   <tr><td>Service TMDB</td><td>Secondaire, externe</td><td>Fournit les métadonnées des films et des séries à l'import. Son attribution est affichée sur le site.</td></tr>
   <tr><td>Transcodeur</td><td>Secondaire, interne</td><td>Convertit les vidéos envoyées en flux HLS, en tâche de fond, et signale la fin ou l'échec.</td></tr>

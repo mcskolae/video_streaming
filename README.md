@@ -11,10 +11,6 @@ Architecture : DDD et hexagonale.
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | contextes, couches, pipeline vidéo, choix du front |
 | [`docs/BASE-DE-DONNEES.md`](docs/BASE-DE-DONNEES.md) | schéma entité-relation (vérifié par un test), contraintes, choix |
 | [`docs/DEPLOY.md`](docs/DEPLOY.md) | déploiement sur le serveur, déploiement continu |
-| [`docs/DEMO.md`](docs/DEMO.md) | catalogue de démonstration de films libres |
-| [`docs/SEO.md`](docs/SEO.md) | référencement : sitemap, robots.txt, balises, données structurées |
-| [`docs/SOUTENANCE.md`](docs/SOUTENANCE.md) | scénario de démonstration et défense du modèle |
-| [`docs/PLAN.md`](docs/PLAN.md) | plan initial du projet |
 
 ## Démarrage en local
 
@@ -40,7 +36,7 @@ Les comptes se gèrent dans `/admin/users` : liste, changement de rôle, suspens
 
 L'import demande la clé TMDB (`secrets/tmdb_api_key`, voir `docs/DEPLOY.md`).
 
-Pour une démonstration sans contenu protégé : `php artisan homeflix:demo --download` charge deux films libres de la Blender Foundation (voir [`docs/DEMO.md`](docs/DEMO.md)).
+Pour une démonstration sans contenu protégé : `php artisan homeflix:demo --download` charge deux films libres de la Blender Foundation.
 
 ## Vidéos : de l'envoi à la lecture
 
@@ -53,11 +49,11 @@ Suivi et relance des conversions : `/admin/media`. Les envois abandonnés sont s
 
 ## Espace membre
 
-Un compte peut mettre des titres en **favoris** (`/favoris`) ; la lecture reprend là où elle s'est arrêtée et l'accueil propose « Reprendre la lecture ». Les comptes administrateurs se créent avec `php artisan homeflix:make-admin <email>`.
+Un compte peut mettre des titres en **favoris**, affichés dans la section « Ma liste » de l'accueil ; la lecture reprend là où elle s'est arrêtée et l'accueil propose « Reprendre la lecture ». Les comptes administrateurs se créent avec `php artisan homeflix:make-admin <email>`.
 
 ## Architecture
 
-DDD et architecture hexagonale, cinq contextes dans `src/` : `Catalog`, `Media`, `Library`, `Identity` et `Shared`. Chacun a ses couches `Domain` (sans framework), `Application` (cas d'usage et ports), `Infrastructure` (adaptateurs) et `UI`. Les contextes ne se connaissent que par leurs événements de domaine ; des **tests d'architecture** (`tests/Arch`) le vérifient. Voir [`docs/PLAN.md`](docs/PLAN.md).
+DDD et architecture hexagonale, cinq contextes dans `src/` : `Catalog`, `Media`, `Library`, `Identity` et `Shared`. Chacun a ses couches `Domain` (sans framework), `Application` (cas d'usage et ports), `Infrastructure` (adaptateurs) et `UI`. Les contextes ne se connaissent que par leurs événements de domaine ; des **tests d'architecture** (`tests/Arch`) le vérifient.
 
 ## Qualité
 

@@ -144,19 +144,3 @@ La base refuse un état invalide même si l'application a un défaut : les règl
 | `users` | `role` dans (`user`, `admin`) | rôles connus |
 
 Les suppressions sont en cascade du parent vers ses dépendants (titre → saisons → épisodes → vidéo → qualités ; compte → favoris et progressions). Un genre utilisé ne peut pas être supprimé (`ON DELETE RESTRICT` sur `title_genre.genre_id`). Chaque titre a au plus un genre principal (`is_primary`, index unique partiel `title_genre_one_primary`) : c'est le premier genre de la liste TMDB, et il détermine la rangée où le titre apparaît sur l'accueil.
-
-## Choix à défendre
-
-**Identifiants UUID v7.** Générés par l'application (`Shared\Infrastructure\RamseyIdGenerator`), pas par la base : le domaine connaît l'identité d'un agrégat avant de l'enregistrer, ce qui permet de lui rattacher des événements et de tester sans base. La version 7 commence par l'horodatage : les identifiants se rangent dans l'ordre de création, donc les index B-tree ne s'éparpillent pas comme avec un UUID v4 aléatoire. Un UUID ne se devine pas dans une URL (`/admin/titles/{uuid}`), contrairement à `1, 2, 3`.
-
-**`CHECK` plutôt que seulement du code.** Le domaine applique déjà ces règles ; la contrainte est la seconde ligne de défense (un script, une migration ou un autre processus ne peuvent pas écrire un état impossible). Les tests de base vérifient que chaque contrainte refuse bien une ligne invalide.
-
-**`renditions` séparée de `media_assets`.** Un média a un nombre variable de qualités (1080p et 720p, ou seulement 720p si la source est plus petite). Mettre ces colonnes dans `media_assets` obligerait à des colonnes nullables répétées ; une table fille donne une ligne par qualité, contrainte d'unicité à l'appui, et accepte un 480p demain sans migration.
-
-**Films et épisodes dans `media_assets` avec deux clés étrangères et un `CHECK`.** Une seule table de vidéos pour le pipeline (envoi, conversion, lecture), sans table de liaison polymorphe : le `CHECK` « exactement un des deux » et les deux `UNIQUE` gardent l'intégrité référentielle réelle, ce qu'une relation polymorphe (`type` + `id` sans clé étrangère) ne permet pas.
-
-**`pg_trgm` pour la recherche.** L'extension donne la similarité par trigrammes : « interstelar » trouve « Interstellar », « amelie » trouve « Amélie », sans moteur de recherche à héberger. Un index GIN sur `titles.title` et sur `slug` évite le parcours complet. C'est suffisant pour un catalogue de homelab ; un moteur dédié serait disproportionné.
-
-**Un drapeau `is_playable` sur `titles`.** Il évite une jointure sur `media_assets` pour chaque carte du catalogue public. Il est tenu par le domaine (écouteur de l'événement `MediaAssetReady`) et protégé par les contraintes ci-dessus.
-
-**Position de lecture : durée recopiée.** `watch_progress.duration_seconds` copie la durée connue du serveur au moment de l'écriture : la contrainte `position <= durée` se vérifie sans jointure, et la durée ne vient jamais du lecteur.

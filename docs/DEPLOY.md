@@ -58,7 +58,7 @@ Pour changer la clé sur la VM : `printf '%s' "<valeur>" > ~/video_streaming/sec
 
 - Fusionne la pull request de F3, puis celle de F4, vers `develop`.
 - Protège `main` et `develop` : pull request obligatoire et contrôle de CI requis.
-- Crée le tableau Kanban (GitHub Projects) à partir du backlog de `docs/PLAN.md`.
+- Crée le tableau Kanban (GitHub Projects) à partir du backlog du projet.
 - Pour que le VPS puisse cloner le dépôt privé, génère une clé sur le serveur (`ssh-keygen -t ed25519`) et ajoute la partie publique comme **Deploy key** en lecture seule (*Settings, Deploy keys*).
 
 ## 6. Premier déploiement [toi, sur le VPS]

@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Catalogue de démonstration : films libres de la Blender Foundation (licence Creative Commons Attribution 3.0).
  *
  * Le film complet est long : la démonstration utilise la bande-annonce officielle, courte, rattachée à la fiche
- * du film. La fiche (affiche, synopsis, genres) vient de TMDB. Les sources sont citées dans docs/DEMO.md.
+ * du film. La fiche (affiche, synopsis, genres) vient de TMDB.
  *
  * Seuls les fichiers de l'hôte `download.blender.org` sont téléchargés.
  */

@@ -30,7 +30,7 @@ use Illuminate\Support\Str;
 use Throwable;
 
 /**
- * Charge le catalogue de démonstration (voir config/demo.php et docs/DEMO.md).
+ * Charge le catalogue de démonstration (voir config/demo.php).
  *
  * Cette commande est dans `app/` et non dans un contexte : elle assemble Identity, Catalog et Media,
  * qui ne se connaissent pas. Elle ne passe que par leurs cas d'usage.

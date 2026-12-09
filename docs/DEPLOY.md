@@ -46,6 +46,8 @@ Gitflow : `main` ne reçoit que des pull requests depuis `develop`, avec la CI v
 4. `scripts/ci-deploy.sh` lance `scripts/deploy.sh`, vérifie que `/up` répond, et revient à la version précédente en cas d'échec.
 5. Le workflow vérifie enfin depuis Internet que le site répond.
 
+La copie installée du point d'entrée n'est pas mise à jour par le déploiement : après une modification de `scripts/ci-entrypoint.sh`, la réinstaller avec `sudo install -m 755 -o root -g root scripts/ci-entrypoint.sh /usr/local/bin/homeflix-deploy` sur la VM.
+
 Secrets GitHub : `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS` (pas de confiance au premier contact). Variables : `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_URL`.
 
 ## Sécurité
